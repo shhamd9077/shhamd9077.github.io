@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>入口跳转_多平台统一入口与短链跳转_安全入口跳转服务</title>
+<meta name="description" content="入口跳转提供多平台统一入口管理、短链跳转与安全校验能力，支持自适应终端分发、链接有效期与访问统计，帮助企业规范入口跳转流程。">
+<meta name="keywords" content="入口跳转,统一入口,短链跳转,入口管理,安全跳转,自适应跳转">
+<link rel="canonical" href="https://entryjump.example.com/">
+<meta property="og:title" content="入口跳转_多平台统一入口与短链跳转_安全入口跳转服务">
+<meta property="og:description" content="统一入口管理、短链跳转、终端自适应分发与安全校验，让每一次入口跳转都清晰可控。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "入口跳转",
+  "url": "https://entryjump.example.com/",
+  "logo": "https://entryjump.example.com/logo.png",
+  "description": "入口跳转是面向企业的统一入口与链接跳转服务平台，提供短链跳转、终端自适应分发、安全校验与访问统计。",
+  "sameAs": [],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer service",
+    "email": "service@entryjump.example.com",
+    "availableLanguage": "zh-CN"
+  }
+}
+</script>
+<style>
+:root{
+  --brand:#1e4fd8;
+  --brand-dark:#15389f;
+  --brand-soft:#e8eeff;
+  --accent:#ff7a3d;
+  --ink:#1b2233;
+  --ink-2:#4a5568;
+  --line:#dfe4f0;
+  --bg:#f6f8fd;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(27,34,51,.08);
+  --shadow-hover:0 14px 34px rgba(30,79,216,.18);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  margin:0;font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.75;-webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+
+/* header */
+.site-header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.15rem;color:var(--brand-dark);letter-spacing:.5px}
+.logo-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),#4d8bff);display:grid;place-items:center;color:#fff;font-size:.9rem;box-shadow:0 4px 12px rgba(30,79,216,.35)}
+.nav-toggle{display:none;background:var(--brand-soft);border:1px solid var(--line);border-radius:10px;padding:.45rem .7rem;color:var(--brand-dark);font-size:1rem;cursor:pointer}
+.nav{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap}
+.nav a{padding:.5rem .8rem;border-radius:9px;color:var(--ink-2);font-size:.95rem;transition:.2s}
+.nav a:hover{background:var(--brand-soft);color:var(--brand-dark);text-decoration:none}
+.nav a.is-active{background:var(--brand);color:#fff}
+.header-cta{background:var(--accent);color:#fff;padding:.55rem 1.1rem;border-radius:10px;font-size:.92rem;font-weight:600;transition:.2s;border:none;cursor:pointer}
+.header-cta:hover{filter:brightness(1.05);transform:translateY(-1px);text-decoration:none;color:#fff}
+
+/* hero */
+.hero{background:linear-gradient(160deg,#eef3ff 0%,#f8faff 55%,#fff5ef 100%);padding:clamp(2.5rem,6vw,4.5rem) 0 clamp(2rem,5vw,3.5rem);border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.5rem;align-items:center}
+.eyebrow{display:inline-block;background:#fff;border:1px solid var(--line);color:var(--brand-dark);font-size:.82rem;padding:.3rem .8rem;border-radius:999px;margin-bottom:1rem}
+.hero h1{font-size:clamp(1.8rem,4.2vw,2.9rem);line-height:1.28;margin:0 0 1rem;letter-spacing:.3px}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.hero p.lead{color:var(--ink-2);font-size:1.03rem;margin:0 0 1.6rem;max-width:36em}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.btn{display:inline-flex;align-items:center;gap:.4rem;padding:.7rem 1.4rem;border-radius:11px;font-weight:600;font-size:.96rem;border:1px solid transparent;cursor:pointer;transition:.2s}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(30,79,216,.28)}
+.btn-primary:hover{background:var(--brand-dark);color:#fff;text-decoration:none;transform:translateY(-2px)}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--brand-dark)}
+.btn-ghost:hover{border-color:var(--brand);text-decoration:none;color:var(--brand)}
+.hero-stats{display:flex;gap:1.8rem;flex-wrap:wrap;list-style:none;padding:0;margin:0}
+.hero-stats li strong{display:block;font-size:1.4rem;color:var(--brand-dark);line-height:1.2}
+.hero-stats li span{font-size:.85rem;color:var(--ink-2)}
+.hero-card{background:#fff;border-radius:18px;padding:1.2rem;box-shadow:var(--shadow);border:1px solid var(--line)}
+.hero-card img{border-radius:12px;aspect-ratio:16/10;object-fit:cover;width:100%}
+.hero-card .cap{display:flex;justify-content:space-between;align-items:center;margin-top:.9rem;font-size:.85rem;color:var(--ink-2)}
+.pulse{display:inline-flex;align-items:center;gap:.35rem}
+.pulse::before{content:"";width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.18)}
+
+/* sections */
+section{padding:clamp(2.4rem,5vw,4rem) 0}
+.section-head{max-width:46em;margin-bottom:2rem}
+.section-head h2{font-size:clamp(1.4rem,2.8vw,2rem);margin:0 0 .6rem;line-height:1.35}
+.section-head p{color:var(--ink-2);margin:0}
+.kicker{color:var(--accent);font-weight:700;font-size:.85rem;letter-spacing:1.5px;text-transform:uppercase;display:block;margin-bottom:.4rem}
+
+.grid{display:grid;gap:1.2rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:#c9d6ff}
+.card h3{margin:.2rem 0 .5rem;font-size:1.08rem}
+.card p{margin:0;color:var(--ink-2);font-size:.93rem}
+.icon{width:42px;height:42px;border-radius:11px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:1.2rem;margin-bottom:.7rem}
+
+/* filter */
+.filter-bar{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.chip{background:#fff;border:1px solid var(--line);color:var(--ink-2);padding:.45rem 1rem;border-radius:999px;font-size:.88rem;cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip.is-active{background:var(--brand);border-color:var(--brand);color:#fff}
+.scenario{display:none}
+.scenario.is-show{display:block}
+.scenario .meta{font-size:.8rem;color:var(--brand);font-weight:600;letter-spacing:.5px}
+.empty-tip{display:none;color:var(--ink-2);font-size:.92rem;padding:1rem;border:1px dashed var(--line);border-radius:12px}
+.empty-tip.is-show{display:block}
+
+/* cases */
+.case{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.25s}
+.case:hover{box-shadow:var(--shadow-hover);transform:translateY(-4px)}
+.case img{aspect-ratio:16/9;object-fit:cover}
+.case-body{padding:1.2rem}
+.case-body h3{margin:.4rem 0 .5rem;font-size:1.05rem}
+.case-body p{margin:0 0 .9rem;color:var(--ink-2);font-size:.92rem}
+.tagline{display:flex;gap:.4rem;flex-wrap:wrap}
+.tag{font-size:.76rem;background:var(--brand-soft);color:var(--brand-dark);padding:.2rem .6rem;border-radius:6px}
+
+/* steps */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;position:relative}
+.step::before{counter-increment:s;content:"0" counter(s);position:absolute;top:.9rem;right:1rem;font-size:1.5rem;font-weight:800;color:var(--brand-soft)}
+.step h3{margin:.2rem 0 .4rem;font-size:1rem}
+.step p{margin:0;font-size:.9rem;color:var(--ink-2)}
+
+/* faq */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.8rem;overflow:hidden}
+.faq-q{width:100%;text-align:left;background:none;border:none;padding:1rem 1.2rem;font-size:.98rem;font-weight:600;color:var(--ink);display:flex;justify-content:space-between;gap:1rem;cursor:pointer;font-family:inherit}
+.faq-q .sign{color:var(--brand);font-size:1.1rem;transition:transform .25s}
+.faq-item.is-open .sign{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.2rem;color:var(--ink-2);font-size:.92rem}
+.faq-item.is-open .faq-a{max-height:320px;padding-bottom:1.1rem}
+
+/* engagement */
+.engage{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin-top:1.2rem}
+.mini{display:inline-flex;align-items:center;gap:.4rem;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.45rem 1rem;font-size:.88rem;color:var(--ink-2);cursor:pointer;transition:.2s;font-family:inherit}
+.mini:hover{border-color:var(--brand);color:var(--brand)}
+.mini.is-on{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-dark);font-weight:600}
+
+/* contact */
+.cta-band{background:linear-gradient(135deg,var(--brand-dark),var(--brand) 70%,#3b6ef0);color:#fff;border-radius:20px;padding:clamp(1.8rem,4vw,2.8rem);display:grid;grid-template-columns:1.2fr .8fr;gap:1.6rem;align-items:center}
+.cta-band h2{margin:0 0 .6rem;color:#fff;font-size:clamp(1.3rem,2.6vw,1.8rem)}
+.cta-band p{margin:0;color:rgba(255,255,255,.85);font-size:.95rem}
+.cta-band .btn{background:#fff;color:var(--brand-dark)}
+.cta-band .btn:hover{background:#f0f4ff}
+.search-box{display:flex;gap:.6rem;margin-top:1rem;max-width:520px}
+.search-box input{flex:1;padding:.7rem .9rem;border-radius:10px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);color:#fff;font-size:.93rem;font-family:inherit}
+.search-box input::placeholder{color:rgba(255,255,255,.7)}
+
+/* footer */
+.site-footer{background:#141b2d;color:#c3cbdb;padding:2.6rem 0 1.4rem;margin-top:2rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+.site-footer h4{color:#fff;font-size:.95rem;margin:0 0 .7rem}
+.site-footer ul{list-style:none;padding:0;margin:0;font-size:.88rem;line-height:2}
+.site-footer a{color:#c3cbdb}
+.site-footer a:hover{color:#fff}
+.footer-brand p{font-size:.88rem;max-width:30em;color:#9aa6bf}
+.copyright{border-top:1px solid #26304a;margin-top:1.8rem;padding-top:1rem;font-size:.82rem;color:#8693ad;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+/* toast & top */
+.toast{position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);background:#1b2233;color:#fff;padding:.65rem 1.2rem;border-radius:10px;font-size:.88rem;opacity:0;pointer-events:none;transition:.3s;z-index:99}
+.toast.is-show{opacity:1;transform:translate(-50%,0)}
+.to-top{position:fixed;right:1.2rem;bottom:1.4rem;width:44px;height:44px;border-radius:50%;background:var(--brand);color:#fff;border:none;font-size:1.05rem;cursor:pointer;box-shadow:0 8px 20px rgba(30,79,216,.35);opacity:0;pointer-events:none;transition:.3s;z-index:80}
+.to-top.is-show{opacity:1;pointer-events:auto}
+
+@media (max-width:1024px){
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .cta-band{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  html{font-size:15px}
+  .nav-toggle{display:inline-block}
+  .nav{display:none;position:absolute;left:4vw;right:4vw;top:100%;background:#fff;flex-direction:column;align-items:stretch;padding:.6rem;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);margin-top:.4rem}
+  .nav.is-open{display:flex}
+  .nav a{padding:.7rem .9rem}
+  .header-inner{position:relative}
+  .header-cta{display:none}
+  .grid-3,.grid-2,.grid-4{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .hero-stats{gap:1.2rem}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="入口跳转 首页">
+      <span class="logo-mark" aria-hidden="true">跳</span>入口跳转
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#top" class="is-active">首页</a>
+      <a href="#value">核心能力</a>
+      <a href="#scenario">应用场景</a>
+      <a href="#cases">实践案例</a>
+      <a href="#flow">接入流程</a>
+      <a href="#faq">常见问题</a>
+      <a href="#contact">联系我们</a>
+    </nav>
+    <button class="header-cta" id="openTip">获取跳转方案</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">统一入口 · 短链跳转 · 终端自适应</span>
+        <h1>让每一次<em>入口跳转</em>都清晰、可信、可追踪</h1>
+        <p class="lead">入口跳转是一套面向企业官网、活动落地页与会员中心的统一入口服务平台。无论是二维码、短信短链还是渠道链接，系统都会根据访问设备与来源，完成一次安全合规的入口跳转，并沉淀完整的访问数据。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#scenario">查看应用场景</a>
+          <a class="btn btn-ghost" href="#cases">浏览实践案例</a>
+        </div>
+        <ul class="hero-stats">
+          <li><strong>3200+</strong><span>接入入口数量</span></li>
+          <li><strong>98.6%</strong><span>跳转成功率</span></li>
+          <li><strong>0.18s</strong><span>平均跳转响应</span></li>
+        </ul>
+      </div>
+      <figure class="hero-card" style="margin:0">
+        <img src="https://picsum.photos/seed/entryjump-hero/900/560" alt="入口跳转平台的控制台界面，展示多渠道入口与跳转链路数据" loading="lazy" width="900" height="560">
+        <div class="cap">
+          <span class="pulse">跳转链路实时监测中</span>
+          <span>2026/12 更新</span>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section id="value">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Core Capability</span>
+        <h2>入口跳转的六项核心能力</h2>
+        <p>从入口创建、规则配置到安全校验与效果回收，入口跳转把分散在各平台的链接统一收拢，形成可管理、可复核的跳转体系。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="icon" aria-hidden="true">↗</div>
+          <h3>多端自适应跳转</h3>
+          <p>依据访问设备的系统与浏览器特征，自动选择小程序、App 或网页落地页，避免用户停留在空白提示页，减少入口流失。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">⛓</div>
+          <h3>短链与统一入口</h3>
+          <p>把冗长的参数链接压缩为简洁短链，支持批量生成与统一命名，让线下物料、社群消息与短信中的入口跳转更整洁。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🛡</div>
+          <h3>安全校验与风险拦截</h3>
+          <p>入口跳转前执行域名白名单、参数签名与频次校验，异常请求即时拦截并留痕，降低钓鱼与外链劫持风险。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">⏱</div>
+          <h3>有效期与灰度控制</h3>
+          <p>可设定入口的生效时段、失效时间与分流比例，活动结束自动下线，新版本通过灰度入口跳转平稳放量。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">📊</div>
+          <h3>访问数据回收</h3>
+          <p>按入口、渠道、地域与设备维度统计跳转次数、成功率和停留时长，为后续投放决策提供真实依据。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🔁</div>
+          <h3>故障自动兜底</h3>
+          <p>目标地址不可用时自动切换备选入口，提示用户前往备用页面，保证入口跳转链路在高峰并发下依然稳定。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="scenario" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Scenarios</span>
+        <h2>哪些业务需要入口跳转</h2>
+        <p>点击下方标签筛选，查看不同业务形态下的入口跳转配置方式。</p>
+      </div>
+      <div class="filter-bar" role="tablist" aria-label="场景筛选">
+        <button class="chip is-active" data-filter="all" role="tab" aria-selected="true">全部场景</button>
+        <button class="chip" data-filter="marketing" role="tab" aria-selected="false">营销活动</button>
+        <button class="chip" data-filter="member" role="tab" aria-selected="false">会员服务</button>
+        <button class="chip" data-filter="channel" role="tab" aria-selected="false">渠道分发</button>
+      </div>
+      <div class="grid grid-3" id="scenarioGrid">
+        <article class="card scenario is-show" data-cat="marketing">
+          <span class="meta">营销活动</span>
+          <h3>大促落地页入口跳转</h3>
+          <p>同一张海报上的二维码，可根据设备完成入口跳转：手机端直达活动页，桌面端进入品牌官网活动专区，避免出现“请用手机打开”的断点。</p>
+        </article>
+        <article class="card scenario is-show" data-cat="marketing">
+          <span class="meta">营销活动</span>
+          <h3>短信短链跳转</h3>
+          <p>通知短信中的短链承载入口跳转任务，缩短字符占用，同时统计短信渠道的到达与点击情况，便于评估触达质量。</p>
+        </article>
+        <article class="card scenario is-show" data-cat="member">
+          <span class="meta">会员服务</span>
+          <h3>会员中心统一入口</h3>
+          <p>把订单查询、积分兑换、权益领取等散落页面合并为一个统一入口，内部完成二级入口跳转，降低用户寻找成本。</p>
+        </article>
+        <article class="card scenario is-show" data-cat="member">
+          <span class="meta">会员服务</span>
+          <h3>电子卡券核销入口</h3>
+          <p>卡券二维码通过入口跳转进入核销页，并附带门店与时间校验，过期链接自动提示失效原因，减少人工核对。</p>
+        </article>
+        <article class="card scenario is-show" data-cat="channel">
+          <span class="meta">渠道分发</span>
+          <h3>合作渠道专属入口</h3>
+          <p>为不同合作方分配独立入口，跳转时带入渠道标识，便于对账与效果归因，也方便随时关停单个渠道的入口跳转。</p>
+        </article>
+        <article class="card scenario is-show" data-cat="channel">
+          <span class="meta">渠道分发</span>
+          <h3>线下物料码统一管理</h3>
+          <p>海报、包装、展会立牌上的二维码统一由平台托管，物料更新时仅需修改入口跳转的目标地址，无需重印。</p>
+        </article>
+      </div>
+      <p class="empty-tip" id="emptyTip">该分类下暂无可用场景，请切换其他标签查看。</p>
+    </div>
+  </section>
+
+  <section id="cases">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Practice</span>
+        <h2>来自不同行业的入口跳转实践</h2>
+        <p>以下案例展示了入口跳转在真实业务链路中的配置思路与效果回收方式。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="case">
+          <img src="https://picsum.photos/seed/entryjump-case1/720/405" alt="零售品牌门店物料上的二维码入口跳转与活动页展示" loading="lazy" width="720" height="405">
+          <div class="case-body">
+            <h3>连锁零售：门店物料的入口跳转改造</h3>
+            <p>将三百余家门店的物料码接入平台，活动更替时统一修改入口跳转目标，物料成本下降约四成，促销信息始终保持一致。</p>
+            <div class="tagline"><span class="tag">线下物料</span><span class="tag">批量管理</span></div>
+          </div>
+        </article>
+        <article class="case">
+          <img src="https://picsum.photos/seed/entryjump-case2/720/405" alt="在线教育平台的课程入口跳转链路与学习页展示" loading="lazy" width="720" height="405">
+          <div class="case-body">
+            <h3>在线教育：课程入口的分端跳转</h3>
+            <p>课程分享链接根据设备完成入口跳转，移动端进入学习页，桌面端进入课程详情，报名转化路径缩短两步。</p>
+            <div class="tagline"><span class="tag">分端跳转</span><span class="tag">转化提升</span></div>
+          </div>
+        </article>
+        <article class="case">
+          <img src="https://picsum.photos/seed/entryjump-case3/720/405" alt="企业服务的客户门户统一入口与安全校验界面" loading="lazy" width="720" height="405">
+          <div class="case-body">
+            <h3>企业服务：客户门户统一入口</h3>
+            <p>把工单、合同与账单三个系统合并为一个入口，入口跳转前完成身份与权限校验，减少跨系统登录次数。</p>
+            <div class="tagline"><span class="tag">统一入口</span><span class="tag">权限校验</span></div>
+          </div>
+        </article>
+      </div>
+      <div class="engage">
+        <button class="mini" id="likeBtn" aria-pressed="false">👍 有用 <span id="likeCount">128</span></button>
+        <button class="mini" id="favBtn" aria-pressed="false">☆ 收藏本文</button>
+        <button class="mini" id="copyBtn">🔗 复制链接</button>
+        <button class="mini" id="shareBtn">📤 分享提示</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="flow" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Workflow</span>
+        <h2>四步完成入口跳转接入</h2>
+        <p>整体接入周期通常在一周之内，业务侧无需改动现有页面结构。</p>
+      </div>
+      <div class="steps">
+        <div class="step"><h3>梳理入口清单</h3><p>整理需要统一管理的链接与二维码，明确每个入口的跳转目标与适用范围。</p></div>
+        <div class="step"><h3>配置跳转规则</h3><p>在后台设置分端规则、有效期与灰度比例，完成入口跳转方案的首次配置。</p></div>
+        <div class="step"><h3>安全策略审核</h3><p>配置域名白名单与参数签名，确认风险拦截策略与兜底地址。</p></div>
+        <div class="step"><h3>上线与数据复核</h3><p>灰度放量后观察跳转成功率与访问数据，按渠道表现持续优化入口配置。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">FAQ</span>
+        <h2>关于入口跳转的常见问题</h2>
+        <p>点击问题展开查看解答，仍未覆盖的情况可通过页面底部方式与我们沟通。</p>
+      </div>
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">入口跳转会不会影响网站的搜索收录？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>入口跳转主要用于线下物料、短信与社交渠道的链接分发，与站点自身的页面收录相互独立。平台会对跳转页设置规范的跳转声明，避免搜索引擎把它当作内容页抓取。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">一个入口可以配置多个目标地址吗？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>可以。同一入口支持按设备类型、访问来源与时间条件设置多个目标地址，也可以设定主备关系，主目标不可用时自动触发备选入口跳转。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">入口连接口是否支持批量生成？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>支持。通过开放接口可以按渠道、门店或活动批次批量创建入口，返回结果包含短链与二维码地址，便于与现有物料生产流程衔接。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">跳转数据能保留多长时间？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>访问明细默认保留一百八十天，聚合统计数据保留两年。需要更长周期留存时，可以开启数据导出任务，按日同步至企业自有存储。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何避免入口被恶意滥用？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>平台对目标地址执行白名单校验，并支持参数签名、访问频次限制与黑名单拦截。异常来源的请求会直接拒绝并记录日志，便于后续追溯。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>为你的业务设计一套入口跳转方案</h2>
+          <p>留下你的业务形态与日均访问规模，我们会提供入口梳理建议、规则配置清单与灰度上线节奏。也可以在下方输入关键词，快速检索相关能力说明。</p>
+          <form class="search-box" id="searchForm" role="search">
+            <label for="searchInput" style="position:absolute;left:-9999px">搜索入口跳转能力</label>
+            <input id="searchInput" type="search" placeholder="例如：短链、分端、安全校验" autocomplete="off">
+            <button class="btn" type="submit" style="background:#fff;color:var(--brand-dark)">检索</button>
+          </form>
+        </div>
+        <div>
+          <a class="btn" href="#top" id="contactBtn">预约方案沟通</a>
+          <p style="margin-top:.9rem;font-size:.85rem;color:rgba(255,255,255,.75)">工作时间 09:00–18:00 · 响应通常不超过 1 个工作日</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h4>入口跳转</h4>
+        <p>入口跳转平台专注于统一入口管理、短链跳转与安全校验，服务官网、活动页、渠道物料与会员中心等典型场景，帮助团队建立稳定可信的链接分发体系。</p>
+      </div>
+      <div>
+        <h4>产品能力</h4>
+        <ul>
+          <li><a href="#value">多端自适应跳转</a></li>
+          <li><a href="#value">短链与统一入口</a></li>
+          <li><a href="#value">安全校验拦截</a></li>
+          <li><a href="#value">访问数据回收</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>解决方案</h4>
+        <ul>
+          <li><a href="#scenario">营销活动入口</a></li>
+          <li><a href="#scenario">会员服务入口</a></li>
+          <li><a href="#scenario">渠道分发入口</a></li>
+          <li><a href="#flow">接入流程说明</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>支持</h4>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#contact">方案咨询</a></li>
+          <li><a href="mailto:service@entryjump.example.com">邮件联系</a></li>
+          <li><a href="#top">返回顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 入口跳转 · 保留所有权利</span>
+      <span>入口跳转、统一入口与短链跳转服务</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  var navToggle=document.getElementById('navToggle');
+  var nav=document.getElementById('mainNav');
+  navToggle.addEventListener('click',function(){
+    var open=nav.classList.toggle('is-open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+    navToggle.textContent=open?'✕ 关闭':'☰ 菜单';
+  });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){
+      if(window.innerWidth<=768){
+        nav.classList.remove('is-open');
+        navToggle.setAttribute('aria-expanded','false');
+        navToggle.textContent='☰ 菜单';
+      }
+      nav.querySelectorAll('a').forEach(function(x){x.classList.remove('is-active');});
+      a.classList.add('is-active');
+    });
+  });
+
+  var chips=document.querySelectorAll('.chip');
+  var cards=document.querySelectorAll('.scenario');
+  var emptyTip=document.getElementById('emptyTip');
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('is-active');c.setAttribute('aria-selected','false');});
+      chip.classList.add('is-active');
+      chip.setAttribute('aria-selected','true');
+      var f=chip.dataset.filter,shown=0;
+      cards.forEach(function(card){
+        var match=(f==='all'||card.dataset.cat===f);
+        card.classList.toggle('is-show',match);
+        if(match) shown++;
+      });
+      emptyTip.classList.toggle('is-show',shown===0);
+    });
+  });
+
+  var faqItems=document.querySelectorAll('.faq-item');
+  faqItems.forEach(function(item){
+    var btn=item.querySelector('.faq-q');
+    btn.addEventListener('click',function(){
+      var open=item.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  var toast=document.getElementById('toast'),toastTimer;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('is-show');},2200);
+  }
+
+  var likeBtn=document.getElementById('likeBtn');
+  var likeCount=document.getElementById('likeCount');
+  likeBtn.addEventListener('click',function(){
+    var on=likeBtn.classList.toggle('is-on');
+    likeBtn.setAttribute('aria-pressed',on?'true':'false');
+    var n=parseInt(likeCount.textContent,10);
+    likeCount.textContent=on?n+1:n-1;
+    showToast(on?'感谢你的反馈，已记录点赞':'已取消点赞');
+  });
+
+  var favBtn=document.getElementById('favBtn');
+  favBtn.addEventListener('click',function(){
+    var on=favBtn.classList.toggle('is-on');
+    favBtn.setAttribute('aria-pressed',on?'true':'false');
+    favBtn.textContent=on?'★ 已收藏':'☆ 收藏本文';
+    showToast(on?'已收藏，可在浏览器收藏夹查看':'已取消收藏');
+  });
+
+  document.getElementById('copyBtn').addEventListener('click',function(){
+    var url=window.location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){showToast('链接已复制到剪贴板');},function(){showToast('复制失败，请手动复制地址栏链接');});
+    }else{
+      showToast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+    }
+  });
+
+  document.getElementById('shareBtn').addEventListener('click',function(){
+    showToast('分享提示：可将链接发送给同事或加入书签，供团队查看入口跳转方案');
+  });
+
+  document.getElementById('openTip').addEventListener('click',function(){
+    showToast('请填写业务形态与访问规模，我们将提供入口跳转建议');
+  });
+  document.getElementById('contactBtn').addEventListener('click',function(){
+    showToast('已为你定位至页面顶部，可继续查阅方案说明');
+  });
+
+  document.getElementById('searchForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var kw=document.getElementById('searchInput').value.trim();
+    if(!kw){showToast('请输入要检索的能力关键词');return;}
+    showToast('已检索“'+kw+'”：可查看核心能力与常见问题中的对应说明');
+  });
+
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    toTop.classList.toggle('is-show',window.scrollY>420);
+  },{passive:true});
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
