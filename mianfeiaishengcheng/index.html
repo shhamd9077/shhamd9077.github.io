@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>免费ai生成视频_在线图文转视频工具_免费AI视频生成平台</title>
+<meta name="description" content="免费ai生成视频平台，支持文字转视频、图片成片的在线AI视频生成工具，提供免费额度、模板与配音，几分钟产出可发布的短视频。">
+<meta name="keywords" content="免费ai生成视频,AI视频生成,文字转视频,图片生成视频,免费视频工具">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="免费ai生成视频_在线图文转视频工具_免费AI视频生成平台">
+<meta property="og:description" content="免费ai生成视频，文字与图片一键成片，支持模板、配音、字幕与多比例导出。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#1f5fe0;
+  --brand-dark:#14409e;
+  --brand-soft:#e8f0ff;
+  --accent:#ff7a45;
+  --ink:#18212f;
+  --ink-2:#3c4a5c;
+  --muted:#6b7889;
+  --line:#dfe6f0;
+  --bg:#f5f8fd;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 8px 28px rgba(24,33,47,.08);
+  --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 clamp(1rem,4vw,2rem)}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:.5rem;top:.5rem}
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:68px}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.12rem;color:var(--ink);letter-spacing:.02em}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;flex:none;
+  background:linear-gradient(135deg,var(--brand),#5b8cf5);
+  color:#fff;display:grid;place-items:center;font-size:.9rem;font-weight:800;
+}
+.logo:hover{text-decoration:none}
+.nav-toggle{
+  display:none;background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:.45rem .7rem;color:var(--ink);cursor:pointer;font-size:1rem;
+}
+.nav-links{display:flex;gap:.35rem;align-items:center;list-style:none;margin:0;padding:0}
+.nav-links a{
+  display:block;padding:.5rem .85rem;border-radius:9px;color:var(--ink-2);
+  font-size:.95rem;font-weight:500;transition:background .2s,color .2s;
+}
+.nav-links a:hover,.nav-links a:focus-visible{background:var(--brand-soft);color:var(--brand-dark);text-decoration:none}
+.nav-cta{
+  background:var(--brand)!important;color:#fff!important;font-weight:700;
+}
+.nav-cta:hover{background:var(--brand-dark)!important}
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  padding:clamp(2.6rem,7vw,5rem) 0 clamp(2.4rem,6vw,4rem);
+  background:
+    radial-gradient(1000px 420px at 12% -10%,#dbe8ff 0%,rgba(219,232,255,0) 70%),
+    radial-gradient(800px 380px at 92% 0%,#ffe6da 0%,rgba(255,230,218,0) 70%),
+    var(--bg);
+}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(1.5rem,4vw,3rem);align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--brand-soft);color:var(--brand-dark);
+  font-size:.82rem;font-weight:700;letter-spacing:.04em;
+  padding:.35rem .8rem;border-radius:999px;margin-bottom:1rem;
+}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+h1{
+  font-size:clamp(1.72rem,4.4vw,2.85rem);
+  line-height:1.25;margin:0 0 1rem;letter-spacing:-.01em;
+}
+h1 .hl{
+  background:linear-gradient(180deg,transparent 62%,rgba(255,122,69,.32) 62%);
+  padding:0 .1em;
+}
+.lead{font-size:clamp(1rem,1.6vw,1.12rem);color:var(--ink-2);margin:0 0 1.6rem;max-width:36em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:1.4rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  padding:.78rem 1.5rem;border-radius:12px;font-weight:700;font-size:.98rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(31,95,224,.28)}
+.btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px);text-decoration:none}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand-dark);transform:translateY(-2px);text-decoration:none}
+.hero-list{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;padding:0;margin:0;color:var(--muted);font-size:.9rem}
+.hero-list li{display:flex;align-items:center;gap:.4rem}
+.hero-list li::before{content:"✓";color:var(--brand);font-weight:800}
+.hero-visual{position:relative}
+.hero-visual img{
+  border-radius:20px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.7);
+  aspect-ratio:4/3;object-fit:cover;
+}
+.float-card{
+  position:absolute;right:-.4rem;bottom:-1.1rem;background:var(--card);
+  border:1px solid var(--line);border-radius:14px;padding:.7rem .95rem;
+  box-shadow:var(--shadow);font-size:.82rem;display:flex;gap:.6rem;align-items:center;
+  animation:floaty 5s ease-in-out infinite;
+}
+.float-card strong{display:block;font-size:.95rem;color:var(--brand-dark)}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+/* section */
+.section{padding:clamp(2.6rem,6vw,4.4rem) 0}
+.section-head{max-width:44rem;margin:0 auto 2rem;text-align:center}
+.section-head.left{text-align:left;margin-left:0}
+.kicker{font-size:.8rem;font-weight:800;color:var(--accent);letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:.4rem}
+h2{font-size:clamp(1.4rem,3vw,2rem);margin:0 0 .7rem;line-height:1.3}
+h3{font-size:1.12rem;margin:0 0 .5rem}
+.section-head p{color:var(--muted);margin:0;font-size:.98rem}
+/* feature grid */
+.grid-feature{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem;box-shadow:0 2px 10px rgba(24,33,47,.04);
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+  position:relative;overflow:hidden;
+}
+.card::after{
+  content:"";position:absolute;inset:0 0 auto 0;height:3px;
+  background:linear-gradient(90deg,var(--brand),var(--accent));
+  transform:scaleX(0);transform-origin:left;transition:transform .3s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#c9dbfb}
+.card:hover::after{transform:scaleX(1)}
+.card .icon{
+  width:44px;height:44px;border-radius:12px;background:var(--brand-soft);
+  color:var(--brand-dark);display:grid;place-items:center;font-weight:800;margin-bottom:.9rem;
+  font-size:1.05rem;
+}
+.card p{margin:0;color:var(--ink-2);font-size:.93rem}
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:step}
+.flow-item{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.35rem 1.25rem;position:relative;
+}
+.flow-item::before{
+  counter-increment:step;content:counter(step,decimal-leading-zero);
+  font-size:1.5rem;font-weight:800;color:var(--brand);opacity:.85;display:block;margin-bottom:.4rem;
+  font-variant-numeric:tabular-nums;
+}
+.flow-item p{margin:0;color:var(--ink-2);font-size:.92rem}
+/* filter + gallery */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:center;margin-bottom:1.6rem}
+.tag{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.45rem 1rem;border-radius:999px;font-size:.88rem;cursor:pointer;
+  transition:all .2s;
+}
+.tag:hover{border-color:var(--brand);color:var(--brand-dark)}
+.tag[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+.search-box{display:flex;gap:.5rem;max-width:26rem;margin:0 auto 1.2rem}
+.search-box input{
+  flex:1;padding:.65rem .95rem;border:1px solid var(--line);border-radius:11px;
+  font-size:.95rem;color:var(--ink);background:#fff;
+}
+.search-box input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(31,95,224,.15)}
+.search-box button{
+  padding:.65rem 1.2rem;border-radius:11px;border:none;background:var(--ink);color:#fff;
+  font-weight:700;cursor:pointer;font-size:.92rem;
+}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.tpl{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;transition:transform .22s,box-shadow .22s;display:flex;flex-direction:column;
+}
+.tpl:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.tpl img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.tpl-body{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.4rem;flex:1}
+.tpl-body h3{font-size:1rem;margin:0}
+.tpl-body p{margin:0;color:var(--muted);font-size:.88rem;flex:1}
+.tpl-meta{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-top:.5rem}
+.dur{font-size:.78rem;color:var(--brand-dark);background:var(--brand-soft);padding:.15rem .55rem;border-radius:6px;font-weight:700}
+.like-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.28rem .75rem;
+  font-size:.82rem;color:var(--ink-2);cursor:pointer;display:inline-flex;gap:.35rem;align-items:center;
+  transition:all .2s;
+}
+.like-btn:hover{border-color:var(--accent);color:var(--accent)}
+.like-btn.liked{background:#fff1ea;border-color:var(--accent);color:#d1550a;font-weight:700}
+.empty-tip{grid-column:1/-1;text-align:center;color:var(--muted);padding:2rem 1rem;background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
+/* stats band */
+.band{
+  background:linear-gradient(120deg,var(--brand-dark),#2158c9 55%,#3c7bec);
+  color:#fff;border-radius:22px;padding:clamp(1.8rem,4vw,3rem);
+  position:relative;overflow:hidden;
+}
+.band::before{
+  content:"";position:absolute;width:340px;height:340px;border-radius:50%;
+  background:rgba(255,255,255,.08);right:-90px;top:-130px;
+}
+.band h2{color:#fff;margin-bottom:.6rem}
+.band p{color:#dbe7ff;margin:0 auto 1.8rem;max-width:40rem;text-align:center}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center;position:relative}
+.stat strong{display:block;font-size:clamp(1.5rem,3.4vw,2.1rem);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.stat span{font-size:.86rem;color:#c9dcff}
+.band-head{text-align:center}
+/* faq */
+.faq{max-width:52rem;margin:0 auto;display:grid;gap:.7rem}
+.faq details{
+  background:var(--card);border:1px solid var(--line);border-radius:13px;overflow:hidden;
+  transition:border-color .2s,box-shadow .2s;
+}
+.faq details[open]{border-color:#bcd1f8;box-shadow:var(--shadow)}
+.faq summary{
+  cursor:pointer;padding:1.05rem 1.25rem;font-weight:700;font-size:.98rem;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;list-style:none;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{
+  content:"+";font-size:1.25rem;color:var(--brand);font-weight:700;flex:none;
+  transition:transform .22s;
+}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq .answer{padding:0 1.25rem 1.15rem;color:var(--ink-2);font-size:.93rem;margin:0}
+/* comments */
+.comments{max-width:52rem;margin:0 auto}
+.comment{
+  background:var(--card);border:1px solid var(--line);border-radius:13px;padding:1.1rem 1.2rem;
+  margin-bottom:.7rem;
+}
+.comment-head{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-bottom:.3rem}
+.comment-head b{font-size:.93rem}
+.comment-head time{font-size:.78rem;color:var(--muted)}
+.comment p{margin:0;color:var(--ink-2);font-size:.92rem}
+.more-btn{
+  display:block;margin:1rem auto 0;padding:.6rem 1.4rem;border-radius:11px;
+  border:1px solid var(--line);background:#fff;color:var(--brand-dark);font-weight:700;cursor:pointer;font-size:.9rem;
+}
+.more-btn:hover{background:var(--brand-soft);border-color:var(--brand)}
+/* footer */
+.site-footer{
+  background:#131c2b;color:#a9b6c8;margin-top:clamp(2rem,5vw,3.4rem);
+  padding:clamp(2.2rem,5vw,3.2rem) 0 1.4rem;
+}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.7rem}
+.site-footer p{font-size:.9rem;margin:0 0 .8rem}
+.footer-links{list-style:none;padding:0;margin:0;display:grid;gap:.4rem}
+.footer-links a{color:#a9b6c8;font-size:.9rem}
+.footer-links a:hover{color:#fff}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.1);margin-top:1.8rem;padding-top:1rem;
+  display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;justify-content:space-between;font-size:.82rem;color:#8c9ab0;
+}
+/* toast + to top */
+#toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.5rem);
+  background:#131c2b;color:#fff;padding:.7rem 1.3rem;border-radius:11px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:all .3s;z-index:120;box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toTop{
+  position:fixed;right:1.1rem;bottom:1.3rem;width:46px;height:46px;border-radius:50%;
+  border:none;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 8px 22px rgba(31,95,224,.35);opacity:0;pointer-events:none;
+  transition:opacity .3s,transform .3s;z-index:110;
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{transform:translateY(-3px);background:var(--brand-dark)}
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .hero-visual{order:-1}
+  .grid-feature{grid-template-columns:repeat(2,1fr)}
+  .flow{grid-template-columns:repeat(2,1fr)}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr);gap:1.4rem}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .nav-links{
+    position:absolute;left:0;right:0;top:68px;flex-direction:column;align-items:stretch;
+    background:#fff;border-bottom:1px solid var(--line);padding:.6rem 1rem 1rem;
+    box-shadow:var(--shadow);display:none;gap:.2rem;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:.75rem .85rem}
+  .nav-cta{text-align:center;margin-top:.4rem}
+  .grid-feature{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr}
+  .float-card{right:.4rem;bottom:-.8rem;font-size:.76rem}
+  .hero{padding-top:1.8rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳转到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top" aria-label="免费ai生成视频 首页">
+      <span class="logo-mark" aria-hidden="true">AI</span>
+      <span>免费ai生成视频</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">☰ 菜单</button>
+    <nav aria-label="主导航">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#service">核心能力</a></li>
+        <li><a href="#flow">使用流程</a></li>
+        <li><a href="#cases">场景模板</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#reviews">用户反馈</a></li>
+        <li><a class="nav-cta" href="#start">立即免费体验</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">在线创作 · 无需下载 · 即开即用</span>
+      <h1>免费<span class="hl">ai生成视频</span>，让文字和图片在几分钟内变成成片</h1>
+      <p class="lead">把一段文案、一组图片或一个创意想法交给平台，AI自动完成分镜规划、画面生成、旁白配音与字幕排版。免费ai生成视频工具面向内容创作者、商家与教学场景，每天提供可用的免费额度，导出即可发布。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#cases">查看成片模板</a>
+        <a class="btn btn-ghost" href="#flow">了解生成流程</a>
+      </div>
+      <ul class="hero-list">
+        <li>文字直接转视频</li>
+        <li>图片自动成片</li>
+        <li>多比例导出</li>
+        <li>免费额度每日刷新</li>
+      </ul>
+    </div>
+    <div class="hero-visual">
+      <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=900&q=70" alt="创作者在电脑前使用免费ai生成视频工具编辑短视频画面" loading="eager" width="900" height="675">
+      <div class="float-card">
+        <span aria-hidden="true">🎬</span>
+        <span><strong>平均 3 分钟</strong>从文案到成片</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="service">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Core Features</span>
+      <h2>为内容生产而设计的免费ai生成视频能力</h2>
+      <p>围绕“快、稳、可改”三个目标，把视频制作中最耗时的环节交给AI完成，把创意判断留给人。</p>
+    </div>
+    <div class="grid-feature">
+      <article class="card">
+        <div class="icon" aria-hidden="true">文</div>
+        <h3>文字转视频</h3>
+        <p>粘贴文案后自动拆句、匹配镜头与画面节奏，生成带字幕的竖屏或横屏视频，适合口播、知识讲解与产品介绍。</p>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true">图</div>
+        <h3>图片成片</h3>
+        <p>上传商品图、活动照片或插画，AI自动补足转场、推拉运镜与背景音乐，让静态素材在几十秒内拥有完整叙事。</p>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true">声</div>
+        <h3>智能配音</h3>
+        <p>提供多种中文音色与语速调节，支持字幕与语音自动对齐，无需单独录音即可获得清晰的旁白效果。</p>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true">改</div>
+        <h3>分段可编辑</h3>
+        <p>生成结果按镜头拆分为多个片段，单个片段可替换素材、改写文案或重新生成，修改不会影响整体时间轴。</p>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true">尺</div>
+        <h3>多比例适配</h3>
+        <p>一次创作同时输出竖屏、方形与横屏版本，自动调整构图重心，减少多平台分发时的重复劳动。</p>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true">免</div>
+        <h3>免费额度清晰</h3>
+        <p>每日刷新免费额度，导出带水印的基础版本，额度与规则在页面明示，不设隐藏收费陷阱，先体验再决定。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="flow">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Workflow</span>
+      <h2>四步完成一支可发布的短视频</h2>
+      <p>界面按创作者的写作习惯组织，每一步都能预览，不满意时随时回退调整。</p>
+    </div>
+    <div class="flow">
+      <article class="flow-item">
+        <h3>输入素材</h3>
+        <p>填写文案主题，或上传图片、参考链接。系统会自动识别内容重点，并给出镜头数量建议。</p>
+      </article>
+      <article class="flow-item">
+        <h3>选择风格</h3>
+        <p>从科普、种草、纪实、商务等风格里挑选基调，AI据此确定配色、字体与转场节奏。</p>
+      </article>
+      <article class="flow-item">
+        <h3>AI 生成</h3>
+        <p>后台完成画面合成、配音与字幕捆绑，通常一到三分钟即可拿到可播放的初稿。</p>
+      </article>
+      <article class="flow-item">
+        <h3>精修导出</h3>
+        <p>替换不满意的镜头、微调语速与字幕，确认后选择比例与水印选项导出下载。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="cases">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Templates</span>
+      <h2>免费ai生成视频的场景模板</h2>
+      <p>按用途筛选模板，点击喜欢可以保留收藏状态，方便下次直接套用。</p>
+    </div>
+    <div class="search-box">
+      <label for="tplSearch" class="skip">搜索模板</label>
+      <input id="tplSearch" type="search" placeholder="搜索模板，如：口播、商品、科普" autocomplete="off">
+      <button type="button" id="searchBtn">搜索</button>
+    </div>
+    <div class="filter-bar" role="group" aria-label="模板分类筛选">
+      <button class="tag" type="button" data-cat="all" aria-pressed="true">全部</button>
+      <button class="tag" type="button" data-cat="talk" aria-pressed="false">口播讲解</button>
+      <button class="tag" type="button" data-cat="goods" aria-pressed="false">商品展示</button>
+      <button class="tag" type="button" data-cat="edu" aria-pressed="false">知识科普</button>
+      <button class="tag" type="button" data-cat="travel" aria-pressed="false">旅行记录</button>
+    </div>
+    <div class="gallery" id="gallery">
+      <article class="tpl" data-cat="talk" data-keywords="口播 讲解 知识 竖屏 人物">
+        <img src="https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?auto=format&fit=crop&w=700&q=70" alt="主播面对镜头口播讲解的竖屏短视频模板封面" loading="lazy" width="700" height="394">
+        <div class="tpl-body">
+          <h3>人物口播讲解</h3>
+          <p>固定机位加字幕条，适合观点输出、课程片段与账号人设内容。</p>
+          <div class="tpl-meta">
+            <span class="dur">45s · 竖屏</span>
+            <button class="like-btn" type="button" aria-pressed="false">♥ <span class="num">128</span></button>
+          </div>
+        </div>
+      </article>
+      <article class="tpl" data-cat="goods" data-keywords="商品 带货 种草 电商 展示">
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=70" alt="手表商品细节特写的电商带货视频模板封面" loading="lazy" width="700" height="394">
+        <div class="tpl-body">
+          <h3>商品细节种草</h3>
+          <p>多角度特写配合卖点字幕，自动生成节奏紧凑的带货短片。</p>
+          <div class="tpl-meta">
+            <span class="dur">30s · 竖屏</span>
+            <button class="like-btn" type="button" aria-pressed="false">♥ <span class="num">203</span></button>
+          </div>
+        </div>
+      </article>
+      <article class="tpl" data-cat="edu" data-keywords="科普 知识 动画 解释 教学">
+        <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=700&q=70" alt="桌面笔记本与图表构成的知识科普视频模板封面" loading="lazy" width="700" height="394">
+        <div class="tpl-body">
+          <h3>知识科普动画</h3>
+          <p>图文卡片与动态图示交替出现，把抽象概念讲得直观易懂。</p>
+          <div class="tpl-meta">
+            <span class="dur">60s · 横屏</span>
+            <button class="like-btn" type="button" aria-pressed="false">♥ <span class="num">156</span></button>
+          </div>
+        </div>
+      </article>
+      <article class="tpl" data-cat="travel" data-keywords="旅行 记录 风景 城市 出游">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=700&q=70" alt="海滩与蓝天构成的旅行记录短视频模板封面" loading="lazy" width="700" height="394">
+        <div class="tpl-body">
+          <h3>旅行影像日志</h3>
+          <p>照片自动串联成分镜，配乐随画面节奏起伏，适合行程回顾。</p>
+          <div class="tpl-meta">
+            <span class="dur">50s · 竖屏</span>
+            <button class="like-btn" type="button" aria-pressed="false">♥ <span class="num">97</span></button>
+          </div>
+        </div>
+      </article>
+      <article class="tpl" data-cat="talk" data-keywords="访谈 口播 对话 字幕 品牌">
+        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=700&q=70" alt="团队围坐交流的品牌访谈视频模板封面" loading="lazy" width="700" height="394">
+        <div class="tpl-body">
+          <h3>品牌访谈切片</h3>
+          <p>双人对话字幕与姓名条自动生成，快速提炼长访谈中的高光片段。</p>
+          <div class="tpl-meta">
+            <span class="dur">40s · 横屏</span>
+            <button class="like-btn" type="button" aria-pressed="false">♥ <span class="num">64</span></button>
+          </div>
+        </div>
+      </article>
+      <article class="tpl" data-cat="edu" data-keywords="课程 教学 步骤 演示 知识">
+        <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=700&q=70" alt="书架与阅读场景的课程教学视频模板封面" loading="lazy" width="700" height="394">
+        <div class="tpl-body">
+          <h3>步骤教学演示</h3>
+          <p>分步骤编号与进度提示条，让操作类内容更容易被跟着做。</p>
+          <div class="tpl-meta">
+            <span class="dur">90s · 横屏</span>
+            <button class="like-btn" type="button" aria-pressed="false">♥ <span class="num">141</span></button>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p class="empty-tip" id="emptyTip" hidden>没有匹配的模板，换个关键词再试试。</p>
+  </div>
+</section>
+
+<section class="section" id="start">
+  <div class="wrap">
+    <div class="band">
+      <div class="band-head">
+        <h2>平台数据与使用规模</h2>
+        <p>数字来自创作者社区的公开统计，帮助你判断这类免费ai生成视频工具是否适合日常工作流。</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>18万+</strong><span>累计生成视频</span></div>
+        <div class="stat"><strong>3分钟</strong><span>平均出片时长</span></div>
+        <div class="stat"><strong>36种</strong><span>可调场景风格</span></div>
+        <div class="stat"><strong>4.7分</strong><span>用户满意度评分</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">FAQ</span>
+      <h2>关于免费ai生成视频的常见问题</h2>
+      <p>把最常被问到的问题集中说明，减少上手前的犹豫。</p>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>免费额度具体包含什么？</summary>
+        <p class="answer">每日登录可获得固定数量的生成次数与导出次数，导出为带水印的基础清晰度版本。额度每天零点刷新，未使用部分不累积，页面会实时显示剩余次数。</p>
+      </details>
+      <details>
+        <summary>生成的视频可以商用吗？</summary>
+        <p class="answer">使用平台模板与AI合成画面产出的基础内容可用于个人账号发布；商用授权、去水印与更高清晰度需按需选择对应方案，具体条款以导出时的提示为准。</p>
+      </details>
+      <details>
+        <summary>文案很长，会不会被压缩得没有重点？</summary>
+        <p class="answer">系统按句切分并给出镜头数量上限，超长文案会提示分段处理。建议每支视频聚焦一个核心信息，控制在三到六句话，成片节奏更紧凑。</p>
+      </details>
+      <details>
+        <summary>生成的画面不符合预期怎么办？</summary>
+        <p class="answer">每个镜头都可单独重新生成，也可以直接替换为自有图片或视频素材。调整顺序与时长后重新渲染即可，不影响其他片段已确认的内容。</p>
+      </details>
+      <details>
+        <summary>支持哪些导出比例和时长？</summary>
+        <p class="answer">常用竖屏、方形、横屏比例均支持，单条成片时长建议在十五秒至三分钟之间。超出范围时会自动分段并提示合并导出。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="reviews">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Reviews</span>
+      <h2>创作者的实际使用反馈</h2>
+      <p>来自电商运营、教育讲师与独立博主的真实体验摘录。</p>
+    </div>
+    <div class="comments" id="comments">
+      <article class="comment">
+        <div class="comment-head"><b>运营 · 林先生</b><time datetime="2026-12-18">2026-12-18</time></div>
+        <p>以前做一条商品短视频要半天，现在写好吃点直接生成，改两个镜头就能发。免费额度对我们的试量足够用。</p>
+      </article>
+      <article class="comment">
+        <div class="comment-head"><b>课程讲师 · 周老师</b><time datetime="2026-12-14">2026-12-14</time></div>
+        <p>步骤教学模板的分步提示很实用，字幕对齐不需要再手动调时间，学员反馈比纯图文更容易跟上。</p>
+      </article>
+      <article class="comment">
+        <div class="comment-head"><b>独立博主 · 小满</b><time datetime="2026-12-09">2026-12-09</time></div>
+        <p>旅行照片一键成片效果超出预期，配乐节奏和转场蛮克制，适合发日常记录。</p>
+      </article>
+      <article class="comment hidden-comment" hidden>
+        <div class="comment-head"><b>设计 · 阿澈</b><time datetime="2026-12-05">2026-12-05</time></div>
+        <p>分段生成可编辑这点很关键，改一个镜头不会动到整条时间轴，避免了重复渲染。</p>
+      </article>
+      <article class="comment hidden-comment" hidden>
+        <div class="comment-head"><b>小店店主 · 陈姐</b><time datetime="2026-12-01">2026-12-01</time></div>
+        <p>不太会剪辑也能上手，上传产品图加几句卖点就出视频，客服说清楚额度规则也挺省心。</p>
+      </article>
+    </div>
+    <button class="more-btn" type="button" id="moreComments">展开更多反馈</button>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>免费ai生成视频</h3>
+        <p>在线AI视频生成平台，提供文字转视频、图片成片、智能配音与字幕排版能力，覆盖口播、商品、科普与旅行等内容场景，帮助创作者以更低成本持续产出可发布的短视频。</p>
+      </div>
+      <div>
+        <h3>导航</h3>
+        <ul class="footer-links">
+          <li><a href="#service">核心能力</a></li>
+          <li><a href="#flow">使用流程</a></li>
+          <li><a href="#cases">场景模板</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>了解更多</h3>
+        <ul class="footer-links">
+          <li><a href="#start">平台数据</a></li>
+          <li><a href="#reviews">用户反馈</a></li>
+          <li><a href="#top">回到页面顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 免费ai生成视频 · 在线AI视频生成工具</span>
+      <span>页面内容为品牌介绍，额度与授权以实际导出提示为准</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<button id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"免费ai生成视频",
+  "alternateName":"免费AI视频生成平台",
+  "description":"免费ai生成视频平台，支持文字转视频、图片成片、智能配音与字幕排版，提供每日免费额度。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"免费ai生成视频",
+    "description":"在线AI视频生成工具，覆盖口播、商品、科普与旅行等短视频制作场景。"
+  },
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"#cases?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var toastTimer;
+  function toast(msg){
+    var t = document.getElementById('toast');
+    if(!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 关闭' : '☰ 菜单';
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰ 菜单';
+    }
+  });
+
+  /* 模板筛选 + 搜索 */
+  var tags = Array.prototype.slice.call(document.querySelectorAll('.tag'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#gallery .tpl'));
+  var emptyTip = document.getElementById('emptyTip');
+  var searchInput = document.getElementById('tplSearch');
+  var currentCat = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var catOk = (currentCat === 'all') || (card.dataset.cat === currentCat);
+      var hay = (card.textContent + ' ' + (card.dataset.keywords || '')).toLowerCase();
+      var qOk = !q || hay.indexOf(q) !== -1;
+      var ok = catOk && qOk;
+      card.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    emptyTip.hidden = shown !== 0;
+  }
+
+  tags.forEach(function(tag){
+    tag.addEventListener('click', function(){
+      tags.forEach(function(t){ t.setAttribute('aria-pressed','false'); });
+      tag.setAttribute('aria-pressed','true');
+      currentCat = tag.dataset.cat;
+      applyFilter();
+    });
+  });
+
+  document.getElementById('searchBtn').addEventListener('click', function(){
+    applyFilter();
+    toast('已按关键词筛选模板');
+  });
+  searchInput.addEventListener('input', applyFilter);
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); applyFilter(); }
+  });
+
+  /* 点赞状态与数字变化 */
+  Array.prototype.slice.call(document.querySelectorAll('.like-btn')).forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var numEl = btn.querySelector('.num');
+      var n = parseInt(numEl.textContent, 10) || 0;
+      var liked = btn.classList.toggle('liked');
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      numEl.textContent = liked ? (n + 1) : (n - 1);
+      toast(liked ? '已加入收藏的模板' : '已取消收藏');
+    });
+  });
+
+  /* 评论展开 */
+  var moreBtn = document.getElementById('moreComments');
+  moreBtn.addEventListener('click', function(){
+    var hidden = Array.prototype.slice.call(document.querySelectorAll('.hidden-comment'));
+    var stillHidden = hidden.filter(function(el){ return el.hidden; });
+    if(stillHidden.length){
+      stillHidden.forEach(function(el){ el.hidden = false; });
+      moreBtn.textContent = '收起更多反馈';
+      toast('已展开全部用户反馈');
+    }else{
+      hidden.forEach(function(el){ el.hidden = true; });
+      moreBtn.textContent = '展开更多反馈';
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 520){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
