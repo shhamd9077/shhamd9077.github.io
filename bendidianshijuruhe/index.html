@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>本地电视剧如何截接_本地剧源对接_电视剧截接服务</title>
+<meta name="description" content="本地电视剧如何截接：详解本地剧源截接流程、播放源对接方式、常见问题与团队服务，帮助影视站与本地播放设备顺利完成电视剧截接。">
+<meta name="keywords" content="本地电视剧如何截接,电视剧截接,本地剧源对接,电视剧播放源接入">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.jiejie-tv.example/">
+<style>
+:root{
+  --brand:#2f4b7c;
+  --brand-2:#3f6ea8;
+  --accent:#e0872f;
+  --accent-soft:#f7e6d2;
+  --ink:#1e2733;
+  --ink-2:#4a5666;
+  --line:#dfe5ee;
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --ok:#2e8b6b;
+  --radius:14px;
+  --shadow:0 8px 26px rgba(31,52,84,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover,a:focus-visible{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0}
+.logo{
+  font-size:1.35rem;font-weight:800;letter-spacing:.5px;color:var(--brand);
+  display:flex;align-items:center;gap:.5rem;
+}
+.logo .dot{width:12px;height:12px;border-radius:50%;background:var(--accent);display:inline-block}
+.logo small{font-size:.7rem;font-weight:500;color:var(--ink-2);letter-spacing:0}
+.nav-toggle{
+  display:none;background:var(--brand);color:#fff;border:0;border-radius:10px;
+  padding:.5rem .8rem;font-size:.95rem;cursor:pointer;
+}
+.nav ul{list-style:none;display:flex;gap:1.4rem;margin:0;padding:0}
+.nav a{color:var(--ink-2);font-weight:600;font-size:.95rem;padding:.3rem 0;border-bottom:2px solid transparent}
+.nav a:hover,.nav a.active{color:var(--brand);border-bottom-color:var(--accent);text-decoration:none}
+
+/* hero */
+.hero{
+  background:linear-gradient(135deg,#2f4b7c 0%,#3f6ea8 55%,#5b8fc9 100%);
+  color:#fff;padding:3.4rem 0 3rem;position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;right:-8%;top:-30%;width:520px;height:520px;
+  background:radial-gradient(circle,rgba(255,255,255,.16),transparent 68%);border-radius:50%;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(1.7rem,4.4vw,2.6rem);line-height:1.35;margin:.4rem 0 1rem;font-weight:800}
+.hero p{color:#e6eefb;margin:0 0 1.6rem;max-width:36em}
+.badge{
+  display:inline-block;background:var(--accent-soft);color:#8a4b0b;
+  border-radius:999px;padding:.22rem .9rem;font-size:.8rem;font-weight:700;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{
+  display:inline-block;border-radius:10px;padding:.72rem 1.3rem;font-weight:700;
+  cursor:pointer;border:2px solid transparent;font-size:.95rem;transition:transform .18s,background .18s,color .18s;
+}
+.btn-primary{background:var(--accent);color:#2a1a05}
+.btn-primary:hover{background:#f19a4c;transform:translateY(-2px);text-decoration:none;color:#2a1a05}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.65)}
+.btn-ghost:hover{background:rgba(255,255,255,.14);transform:translateY(-2px);text-decoration:none;color:#fff}
+.hero-card{
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);
+  border-radius:var(--radius);padding:1.2rem;backdrop-filter:blur(6px);
+}
+.hero-card h2{font-size:1rem;margin:0 0 .7rem;color:#fff;font-weight:700}
+.hero-card ul{margin:0;padding-left:1.1rem;color:#e6eefb;font-size:.92rem}
+.hero-card li{margin-bottom:.35rem}
+
+/* sections */
+section{padding:3.2rem 0}
+.section-head{max-width:44rem;margin-bottom:1.8rem}
+.section-head h2{font-size:clamp(1.35rem,2.8vw,1.85rem);margin:.2rem 0 .6rem;font-weight:800;color:var(--ink)}
+.section-head p{color:var(--ink-2);margin:0}
+.eyebrow{color:var(--accent);font-weight:800;font-size:.8rem;letter-spacing:1.5px;text-transform:uppercase}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.1rem}
+.step{
+  background:var(--card);border-radius:var(--radius);padding:1.25rem;border:1px solid var(--line);
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.step:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--brand-2)}
+.step .num{
+  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+  background:var(--brand);color:#fff;font-weight:800;margin-bottom:.7rem;
+}
+.step h3{font-size:1.03rem;margin:.2rem 0 .5rem}
+.step p{font-size:.92rem;color:var(--ink-2);margin:0}
+
+/* feature split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.split figure{margin:0;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:#dde6f2}
+.split h2{font-size:clamp(1.3rem,2.6vw,1.75rem);margin:.2rem 0 .8rem}
+.split p{color:var(--ink-2)}
+.check-list{list-style:none;padding:0;margin:1rem 0 0}
+.check-list li{position:relative;padding-left:1.7rem;margin-bottom:.55rem;color:var(--ink);font-size:.95rem}
+.check-list li::before{
+  content:"✓";position:absolute;left:0;top:0;color:var(--ok);font-weight:800;
+}
+
+/* filter cards */
+.toolbar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-bottom:1.2rem}
+.search-box{flex:1 1 240px;position:relative}
+.search-box input{
+  width:100%;padding:.7rem 1rem;border-radius:10px;border:1px solid var(--line);
+  font-size:.95rem;background:#fff;color:var(--ink);
+}
+.search-box input:focus{border-color:var(--brand-2);outline:none;box-shadow:0 0 0 3px rgba(63,110,168,.18)}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem}
+.tag-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  border-radius:999px;padding:.4rem .95rem;font-size:.85rem;cursor:pointer;font-weight:600;
+  transition:background .18s,color .18s,border-color .18s;
+}
+.tag-btn:hover{border-color:var(--brand-2);color:var(--brand)}
+.tag-btn.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.2rem}
+.card{
+  background:var(--card);border-radius:var(--radius);border:1px solid var(--line);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .2s,box-shadow .2s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.card figure{margin:0;aspect-ratio:16/9;background:#e3eaf5;overflow:hidden}
+.card figure img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.card:hover figure img{transform:scale(1.06)}
+.card-body{padding:1rem 1.1rem 1.15rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card-body h3{font-size:1.02rem;margin:0}
+.card-body p{font-size:.9rem;color:var(--ink-2);margin:0}
+.card-meta{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-top:auto;padding-top:.6rem;border-top:1px dashed var(--line)}
+.chip{font-size:.74rem;background:var(--accent-soft);color:#8a4b0b;padding:.15rem .6rem;border-radius:999px;font-weight:700}
+.actions{display:flex;gap:.5rem}
+.act{
+  border:1px solid var(--line);background:#fff;border-radius:8px;padding:.3rem .6rem;
+  font-size:.8rem;cursor:pointer;color:var(--ink-2);display:inline-flex;align-items:center;gap:.3rem;
+  transition:all .18s;
+}
+.act:hover{border-color:var(--brand-2);color:var(--brand)}
+.act.liked{background:#fdecec;border-color:#e79a9a;color:#c0392b}
+.act.saved{background:#eaf4ff;border-color:#9bc2ea;color:var(--brand)}
+.empty{grid-column:1/-1;text-align:center;color:var(--ink-2);padding:2rem;border:1px dashed var(--line);border-radius:var(--radius)}
+
+/* faq */
+.faq{display:grid;gap:.7rem;max-width:56rem}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.2rem 1rem}
+details[open]{border-color:var(--brand-2);box-shadow:var(--shadow)}
+summary{cursor:pointer;font-weight:700;padding:.85rem 0;list-style:none;display:flex;justify-content:space-between;gap:1rem;font-size:.98rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--accent);font-weight:800;font-size:1.2rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:.1rem 0 1rem;color:var(--ink-2);font-size:.93rem}
+
+/* stats band */
+.band{background:linear-gradient(120deg,#eef3fb,#e6eefb);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.2rem;text-align:center}
+.stat b{display:block;font-size:clamp(1.5rem,3.4vw,2.1rem);color:var(--brand);font-weight:800;line-height:1.2}
+.stat span{color:var(--ink-2);font-size:.9rem}
+
+/* cta */
+.cta{
+  background:var(--brand);color:#fff;border-radius:20px;padding:2.2rem;
+  display:grid;grid-template-columns:1.2fr .8fr;gap:1.6rem;align-items:center;
+  box-shadow:var(--shadow);
+}
+.cta h2{margin:0 0 .6rem;font-size:clamp(1.25rem,2.6vw,1.7rem)}
+.cta p{color:#dce7f7;margin:0 0 1.1rem}
+.cta .btn-primary{color:#2a1a05}
+.cta-note{font-size:.82rem;color:#c6d6ee}
+
+/* footer */
+.site-footer{background:#16203a;color:#c7d3e6;padding:2.6rem 0 1.4rem;margin-top:2rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.8rem}
+.site-footer h3{color:#fff;font-size:1rem;margin:0 0 .7rem}
+.site-footer ul{list-style:none;padding:0;margin:0}
+.site-footer li{margin-bottom:.4rem;font-size:.9rem}
+.site-footer a{color:#c7d3e6}
+.site-footer a:hover{color:#fff}
+.copy{border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;font-size:.82rem;color:#8fa2bf;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
+
+/* toast + top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:10px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:99;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.top-btn{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;cursor:pointer;font-size:1.1rem;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s,transform .2s;z-index:60;
+}
+.top-btn.show{opacity:1;pointer-events:auto}
+.top-btn:hover{transform:translateY(-3px)}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.6rem}
+  .cta{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .nav{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);display:none;padding:.6rem 4vw 1rem}
+  .nav.open{display:block}
+  .nav ul{flex-direction:column;gap:.2rem}
+  .nav a{display:block;padding:.6rem 0}
+  .split{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  section{padding:2.4rem 0}
+  .hero{padding:2.4rem 0}
+  .cta{padding:1.6rem}
+}
+@media (max-width:480px){
+  .logo small{display:none}
+  .card-meta{flex-direction:column;align-items:flex-start}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="本地电视剧如何截接 首页">
+      <span class="dot" aria-hidden="true"></span>
+      本地电视剧如何截接
+      <small>截接知识库</small>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#flow">截接流程</a></li>
+        <li><a href="#cases">场景方案</a></li>
+        <li><a href="#guide">排查指南</a></li>
+        <li><a href="#faq">常见疑问</a></li>
+        <li><a href="#contact">咨询入口</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge">本地剧源 · 播放对接 · 稳定播放</span>
+        <h1>本地电视剧如何截接：一套可落地的剧源对接方法</h1>
+        <p>从本地存储中的剧集文件到播放器的正常起播，中间的“截接”决定了整部剧能不能顺利观看。我们把电视剧截接拆成取源、校验、封装、对接、巡检五个环节，配套常见问题排查与服务支持，适合家庭影音、社区放映与小型影视站点参考。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#flow">查看截接流程</a>
+          <a class="btn btn-ghost" href="#cases">浏览场景方案</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="截接要点速览">
+        <h2>截接前先确认三件事</h2>
+        <ul>
+          <li>剧集命名是否统一，集序是否连续</li>
+          <li>视频编码与目标播放器是否匹配</li>
+          <li>本地路径权限与网络共享是否可用</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section id="flow">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Flow</span>
+        <h2>本地电视剧如何截接：五步标准化流程</h2>
+        <p>截接不是简单的“把文件放进目录”，而是让剧源数据、媒体文件与播放端三者形成稳定对应关系。下面五个步骤按实际操作顺序排列，每一步都有明确的验收标准。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <div class="num">1</div>
+          <h3>取源与归集</h3>
+          <p>将本地电视剧文件按剧目归集到独立目录，统一剧名、季数与集号格式，避免同名剧合并成一条记录。</p>
+        </article>
+        <article class="step">
+          <div class="num">2</div>
+          <h3>校验与清洗</h3>
+          <p>检查文件完整性、时长与分辨率，剔除重复集、空文件与残缺片源，建立一份可核验的剧集清单。</p>
+        </article>
+        <article class="step">
+          <div class="num">3</div>
+          <h3>封装与转码</h3>
+          <p>按播放端能力选择容器与编码，统一封装格式与音轨数量，减少“能看见文件名却打不开”的截接故障。</p>
+        </article>
+        <article class="step">
+          <div class="num">4</div>
+          <h3>对接与映射</h3>
+          <p>把本地路径、剧集编号与播放器地址一一映射，配置播放源地址、封面与简介，完成电视剧截接的核心动作。</p>
+        </article>
+        <article class="step">
+          <div class="num">5</div>
+          <h3>巡检与回退</h3>
+          <p>逐集试播并记录起播时间，保留旧映射以便回退，定期复核目录变化，保证截接结果长期有效。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <figure>
+        <img src="https://images.unsplash.com/photo-1593784991095-a205069470b6?auto=format&fit=crop&w=1000&q=70" alt="本地电视剧截接时在播放设备上校验剧集起播画面" loading="lazy" width="1000" height="667">
+      </figure>
+      <div>
+        <span class="eyebrow">Key Points</span>
+        <h2>截接成败的关键：路径、编码与集序</h2>
+        <p>很多人在问本地电视剧如何截接，真正卡住的往往不是软件，而是三处细节。路径层级不一致会让播放端找不到源；编码不匹配表现为黑屏或卡在加载；集序错乱则会出现“第二集播成第三集”的观感问题。</p>
+        <ul class="check-list">
+          <li>目录层级固定为“剧目 / 季 / 集”，减少层级漂移</li>
+          <li>优先使用通用封装，音轨保持单轨，降低兼容成本</li>
+          <li>集号统一两位数字，缺失集要显式标注而非留空</li>
+          <li>每次批量截接后随机抽检三集，确认起播与拖动正常</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap stats">
+      <div class="stat"><b>5</b><span>截接标准环节</span></div>
+      <div class="stat"><b>12</b><span>常见故障类型</span></div>
+      <div class="stat"><b>3</b><span>典型应用场景</span></div>
+      <div class="stat"><b>24h</b><span>问题响应窗口</span></div>
+    </div>
+  </section>
+
+  <section id="cases">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Scenarios</span>
+        <h2>不同场景下的电视剧截接方案</h2>
+        <p>家庭影音、社区放映与小型影视站点，对本地电视剧截接的要求并不相同。可按关键词筛选，快速找到贴近自身环境的方案，并标记收藏以便后续对照。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <label class="sr-only" for="caseSearch" style="position:absolute;left:-9999px">搜索截接方案</label>
+          <input id="caseSearch" type="search" placeholder="搜索方案，如：家庭、转码、集序…" autocomplete="off">
+        </div>
+        <div class="tags" role="group" aria-label="方案分类筛选">
+          <button class="tag-btn active" data-tag="all">全部</button>
+          <button class="tag-btn" data-tag="home">家庭影音</button>
+          <button class="tag-btn" data-tag="screen">社区放映</button>
+          <button class="tag-btn" data-tag="site">影视站点</button>
+          <button class="tag-btn" data-tag="fix">故障修复</button>
+        </div>
+      </div>
+
+      <div class="cards" id="caseList">
+        <article class="card" data-tag="home" data-keywords="家庭影音 转码 集序 本地路径 播放器">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1461151304267-38535e780c79?auto=format&fit=crop&w=800&q=70" alt="家庭影院设备上完成本地电视剧截接后的播放界面" loading="lazy" width="800" height="450">
+          </figure>
+          <div class="card-body">
+            <h3>家庭影音：统一盘符下的稳定截接</h3>
+            <p>把电视剧集中放在同一硬盘分区，固定目录层级，播放器只指向一个根路径。适合多设备共享，改动后需重新确认集序映射。</p>
+            <div class="card-meta">
+              <span class="chip">家庭影音</span>
+              <span class="actions">
+                <button class="act like" data-count="26" type="button">👍 <span>26</span></button>
+                <button class="act save" type="button">☆ 收藏</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="screen" data-keywords="社区放映 批量 巡检 起播 本地剧源">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=800&q=70" alt="社区放映现场对本地电视剧截接结果做逐集试播巡检" loading="lazy" width="800" height="450">
+          </figure>
+          <div class="card-body">
+            <h3>社区放映：先巡检再上屏</h3>
+            <p>放映前需要对全部剧集做一次试播，记录起播时间与分辨率。建议保留一份离线清册，现场断网时仍可按序号播放。</p>
+            <div class="card-meta">
+              <span class="chip">社区放映</span>
+              <span class="actions">
+                <button class="act like" data-count="18" type="button">👍 <span>18</span></button>
+                <button class="act save" type="button">☆ 收藏</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="site" data-keywords="影视站点 播放源 对接 映射 封面 简介">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?auto=format&fit=crop&w=800&q=70" alt="影视站点后台对本地电视剧播放源做截接与映射配置" loading="lazy" width="800" height="450">
+          </figure>
+          <div class="card-body">
+            <h3>影视站点：播放源映射与封面补全</h3>
+            <p>截接不只是让视频能播，还要让剧目可被检索。补齐封面、简介与分类标签，播放源地址保持稳定，避免频繁更换路径。</p>
+            <div class="card-meta">
+              <span class="chip">影视站点</span>
+              <span class="actions">
+                <button class="act like" data-count="34" type="button">👍 <span>34</span></button>
+                <button class="act save" type="button">☆ 收藏</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="fix" data-keywords="故障修复 黑屏 卡加载 编码 音轨 截接失败">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1616469829941-c7200edec809?auto=format&fit=crop&w=800&q=70" alt="排查本地电视剧截接失败时检查编码与音轨的场景" loading="lazy" width="800" height="450">
+          </figure>
+          <div class="card-body">
+            <h3>故障修复：黑屏与卡加载的四步定位</h3>
+            <p>先看文件本身能否独立播放，再核对封装与音轨，随后验证路径权限，最后检查映射是否指向旧集。按此顺序可排除多数截接异常。</p>
+            <div class="card-meta">
+              <span class="chip">故障修复</span>
+              <span class="actions">
+                <button class="act like" data-count="41" type="button">👍 <span>41</span></button>
+                <button class="act save" type="button">☆ 收藏</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="home" data-keywords="家庭影音 移动端 共享 权限 本地路径">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1524253482453-3fed8d2fe12b?auto=format&fit=crop&w=800&q=70" alt="移动设备访问家庭本地电视剧截接后的共享播放源" loading="lazy" width="800" height="450">
+          </figure>
+          <div class="card-body">
+            <h3>移动端访问：共享权限的一次性配置</h3>
+            <p>手机、平板访问本地剧源时，共享账号权限决定能否读取。配置只读权限并固定共享名，可避免设备重启后截接失效。</p>
+            <div class="card-meta">
+              <span class="chip">家庭影音</span>
+              <span class="actions">
+                <button class="act like" data-count="12" type="button">👍 <span>12</span></button>
+                <button class="act save" type="button">☆ 收藏</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="site" data-keywords="影视站点 批量 剧集清单 校验 截接">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?auto=format&fit=crop&w=800&q=70" alt="对本地电视剧剧集清单进行批量校验与截接核对" loading="lazy" width="800" height="450">
+          </figure>
+          <div class="card-body">
+            <h3>批量截接：清单先行，映射在后</h3>
+            <p>剧集数量多时，先整理剧集清单再执行映射，能显著降低漏集与错集概率。清单中记录时长与分辨率，便于后续抽检。</p>
+            <div class="card-meta">
+              <span class="chip">影视站点</span>
+              <span class="actions">
+                <button class="act like" data-count="29" type="button">👍 <span>29</span></button>
+                <button class="act save" type="button">☆ 收藏</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <p class="empty" id="emptyTip" hidden>没有匹配的方案，换个关键词试试。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="guide">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Troubleshooting</span>
+        <h2>截接异常排查指南</h2>
+        <p>电视剧截接完成却无法播放，通常可以按现象快速归类。以下条目来自日常实践中的高频情况，建议按顺序逐项核对，避免同时改动多个变量导致问题难以复现。</p>
+        <ul class="check-list">
+          <li><strong>起播即失败：</strong>多为路径失效或权限不足，先手动访问源地址验证</li>
+          <li><strong>声音正常画面黑：</strong>编码与播放端能力不匹配，考虑转码为通用封装</li>
+          <li><strong>拖动卡顿：</strong>检查码率与存储读取速度，必要时降低分辨率档位</li>
+          <li><strong>集序错乱：</strong>核对命名规则与映射表，统一两位数字集号</li>
+          <li><strong>中途断播：</strong>文件可能不完整，重新校验并替换为完整片源</li>
+        </ul>
+      </div>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1571171637578-41bc2dd41cd2?auto=format&fit=crop&w=1000&q=70" alt="按照排查清单检查本地电视剧截接过程中的各类故障" loading="lazy" width="1000" height="667">
+      </figure>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>关于本地电视剧如何截接的常见疑问</h2>
+        <p>以下问题覆盖截接前后最常被问到的节点，点击标题即可展开答案。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>截接和转码是一回事吗？</summary>
+          <p>不是。截接解决的是“剧集与播放源怎么对应”，转码解决的是“编码格式能否被播放端识别”。多数情况下先完成截接，再针对不兼容的个别剧集做转码即可，无需全量处理。</p>
+        </details>
+        <details>
+          <summary>本地目录改名后需要重新截接吗？</summary>
+          <p>需要。路径变化会让原映射失效，表现为点击剧集无响应。建议改名后同步更新映射表，并随机抽检几集确认起播正常。</p>
+        </details>
+        <details>
+          <summary>为什么有的剧集能播，有的却一直加载？</summary>
+          <p>常见原因是单个文件封装异常或音轨数量过多。可先用独立播放器验证该文件是否完整，再决定是否重新封装，避免误判为整批截接失败。</p>
+        </details>
+        <details>
+          <summary>批量截接时如何避免漏集？</summary>
+          <p>先导出剧集清单，按集号排序并标注缺失项，再逐条对应到播放源。清单与目录形成双份核对，漏集问题基本可以在上屏前发现。</p>
+        </details>
+        <details>
+          <summary>截接完成后还需要做什么？</summary>
+          <p>至少完成一次抽检与一次回退预案。抽检确认起播、拖动与切换正常；回退预案确保更新出问题时能快速恢复上一版映射，不影响正常观看。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2>需要针对自己的本地剧源做截接评估？</h2>
+          <p>告诉我们剧集数量、存储方式与播放端类型，我们会给出截接顺序建议与重点排查项，帮助你把电视剧截接一次做对。</p>
+          <button class="btn btn-primary" id="copyLink" type="button">复制本页链接</button>
+        </div>
+        <div class="cta-note">
+          服务范围：本地剧源整理 · 播放源对接 · 集序校验 · 故障排查<br>
+          响应时间：工作日 24 小时内答复
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>本地电视剧如何截接</h3>
+        <p style="font-size:.9rem;color:#a8b9d4;margin:.3rem 0 0">专注本地剧源整理与播放对接的实践方法站，持续更新截接流程、映射思路与排查经验，帮助个人与小型团队稳定完成电视剧截接。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#flow">截接流程</a></li>
+          <li><a href="#cases">场景方案</a></li>
+          <li><a href="#guide">排查指南</a></li>
+          <li><a href="#faq">常见疑问</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>相关主题</h3>
+        <ul>
+          <li><a href="#flow">电视剧截接步骤</a></li>
+          <li><a href="#cases">本地剧源对接</a></li>
+          <li><a href="#guide">播放源映射校验</a></li>
+          <li><a href="#contact">截接问题咨询</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 本地电视剧如何截接 · 内容仅供学习参考</span>
+      <span>更新日期：2026年12月24日</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="top-btn" id="topBtn" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"本地电视剧如何截接",
+  "url":"https://www.jiejie-tv.example/",
+  "description":"详解本地电视剧如何截接，包括本地剧源整理、播放源对接、集序校验与故障排查的完整方法。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"本地电视剧如何截接"
+  }
+}
+</script>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var nav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '关闭' : '菜单';
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      nav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '菜单';
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+
+  /* 筛选 + 搜索 */
+  var tagBtns = Array.prototype.slice.call(document.querySelectorAll('.tag-btn'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#caseList .card'));
+  var emptyTip = document.getElementById('emptyTip');
+  var searchInput = document.getElementById('caseSearch');
+  var currentTag = 'all';
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var tagOk = (currentTag === 'all') || card.dataset.tag === currentTag;
+      var text = (card.dataset.keywords + ' ' + card.textContent).toLowerCase();
+      var searchOk = !q || text.indexOf(q) !== -1;
+      var show = tagOk && searchOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyTip.hidden = visible !== 0;
+  }
+  tagBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      tagBtns.forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      currentTag = btn.dataset.tag;
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* 点赞 */
+  document.querySelectorAll('.act.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var span = btn.querySelector('span');
+      var n = parseInt(span.textContent, 10);
+      var liked = btn.classList.toggle('liked');
+      span.textContent = liked ? (n + 1) : (n - 1);
+      if(liked) showToast('已点赞，感谢反馈');
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.act.save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已加入收藏' : '已取消收藏');
+    });
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制');
+      }, function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      showToast('请手动复制地址栏中的链接');
+    }
+  });
+
+  /* 回到顶部 */
+  var topBtn = document.getElementById('topBtn');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ topBtn.classList.add('show'); }
+    else { topBtn.classList.remove('show'); }
+  });
+  topBtn.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* 导航高亮 */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  window.addEventListener('scroll', function(){
+    var pos = window.scrollY + 120;
+    var idx = -1;
+    sections.forEach(function(sec, i){
+      if(sec && sec.offsetTop <= pos) idx = i;
+    });
+    navLinks.forEach(function(a, i){
+      a.classList.toggle('active', i === idx);
+    });
+  });
+})();
+</script>
+</body>
+</html>
